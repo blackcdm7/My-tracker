@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Execution Tracker</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body { font-family: Arial, sans-serif; background:#111; color:#eee; padding:20px; }
+  h1 { color:#f04; }
+  .card { background:#1c1c1c; padding:15px; margin:15px 0; border-radius:10px; }
+  button { padding:10px; margin-top:10px; border:none; background:#f04; color:#fff; border-radius:6px; }
+  input { padding:8px; width:100%; margin-top:10px; }
+  .done { text-decoration: line-through; color:#777; }
+</style>
+</head>
+<body><h1>Daily Execution System</h1><div class="card">
+  <h2>Daily Tasks</h2>
+  <ul id="tasks">
+    <li><input type="checkbox" onchange="toggle(this)"> Ask 10 people</li>
+    <li><input type="checkbox" onchange="toggle(this)"> Post in 2 groups</li>
+    <li><input type="checkbox" onchange="toggle(this)"> Complete 1 task</li>
+    <li><input type="checkbox" onchange="toggle(this)"> Follow up 3 people</li>
+  </ul>
+</div><div class="card">
+  <h2>Add Income</h2>
+  <input type="number" id="amount" placeholder="Enter amount (GHS)">
+  <button onclick="addIncome()">Add</button>
+  <h3>Total: GHS <span id="total">0</span></h3>
+</div><div class="card">
+  <h2>Reality Check</h2>
+  <button onclick="worked(true)">I worked today</button>
+  <button onclick="worked(false)">I did NOT work</button>
+  <p id="status"></p>
+</div><script>
+  let total = localStorage.getItem('total') ? Number(localStorage.getItem('total')) : 0;
+  document.getElementById('total').innerText = total;
+
+  function toggle(el) {
+    if (el.checked) {
+      el.parentElement.classList.add('done');
+    } else {
+      el.parentElement.classList.remove('done');
+    }
+  }
+
+  function addIncome() {
+    const val = Number(document.getElementById('amount').value);
+    if (!val) return;
+    total += val;
+    localStorage.setItem('total', total);
+    document.getElementById('total').innerText = total;
+    document.getElementById('amount').value = '';
+  }
+
+  function worked(status) {
+    const msg = status ? "Good. Stay consistent." : "You failed today. Fix it tomorrow.";
+    document.getElementById('status').innerText = msg;
+  }
+</script></body>
+  </html>
